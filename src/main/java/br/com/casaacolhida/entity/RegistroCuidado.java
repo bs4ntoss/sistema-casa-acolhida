@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Pattern;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -21,8 +22,12 @@ public class RegistroCuidado {
     @NotNull(message = "Selecione um residente.")
     private Residente residente;
 
-    @NotBlank(message = "Informe o tipo de cuidado.")
+       @NotBlank(message = "Informe o tipo de cuidado.")
     @Size(max = 120)
+    @Pattern(
+        regexp = "^(Banho|Alimentação|Higiene pessoal|Troca de roupa de cama|Limpeza do quarto|Acompanhamento de saúde|Outros)$",
+        message = "Selecione um tipo de cuidado válido."
+    )
     private String tipoCuidado;
 
     @NotNull(message = "Informe a data do cuidado.")

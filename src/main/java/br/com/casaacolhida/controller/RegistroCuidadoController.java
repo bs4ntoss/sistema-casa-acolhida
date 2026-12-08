@@ -2,7 +2,6 @@ package br.com.casaacolhida.controller;
 
 import br.com.casaacolhida.entity.RegistroCuidado;
 import br.com.casaacolhida.entity.Residente;
-import br.com.casaacolhida.repository.ResidenteRepository;
 import br.com.casaacolhida.service.RegistroCuidadoService;
 
 import jakarta.validation.Valid;
@@ -12,26 +11,26 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Optional;
+
 @Controller
 @RequestMapping("/cuidados")
 public class RegistroCuidadoController {
 
     private final RegistroCuidadoService registroCuidadoService;
-    private final ResidenteRepository residenteRepository;
 
     public RegistroCuidadoController(
-            RegistroCuidadoService registroCuidadoService,
-            ResidenteRepository residenteRepository) {
+            RegistroCuidadoService registroCuidadoService) {
 
         this.registroCuidadoService = registroCuidadoService;
-        this.residenteRepository = residenteRepository;
     }
 
     @GetMapping("/cadastro")
     public String cadastro(Model model) {
 
         model.addAttribute("registroCuidado", new RegistroCuidado());
-        model.addAttribute("residentes", residenteRepository.findAll());
+        model.addAttribute("residentes",
+                registroCuidadoService.listarResidentes());
 
         return "cuidados/cadastro";
     }
@@ -45,9 +44,11 @@ public class RegistroCuidadoController {
 
         Residente residente = registroCuidado.getResidente();
 
-        if (residente == null
-                || residente.getId() == null
-                || !residenteRepository.existsById(residente.getId())) {
+        Optional<Residente> residenteEncontrado =
+                registroCuidadoService.buscarResidente(
+                        residente != null ? residente.getId() : null);
+
+        if (residenteEncontrado.isEmpty()) {
 
             resultado.rejectValue(
                     "residente",
@@ -59,16 +60,13 @@ public class RegistroCuidadoController {
 
             model.addAttribute(
                     "residentes",
-                    residenteRepository.findAll());
+                    registroCuidadoService.listarResidentes());
 
             return "cuidados/cadastro";
         }
 
         registroCuidado.setId(null);
-
-        registroCuidado.setResidente(
-                residenteRepository.findById(
-                        residente.getId()).orElseThrow());
+        registroCuidado.setResidente(residenteEncontrado.orElseThrow());
 
         registroCuidadoService.salvar(registroCuidado);
 
