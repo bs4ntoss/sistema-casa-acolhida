@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Casa de Acolhida - Página Inicial</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f3;
+            color: #333;
+        }
+
+        header {
+            background-color: #245c4f;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-bottom: 0;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .apresentacao {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            color: #245c4f;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .cartao {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cartao h2 {
+            font-size: 22px;
+        }
+
+        .cartao p {
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .icone {
+            font-size: 42px;
+        }
+
+        .botao {
+            display: block;
+            background-color: #245c4f;
+            color: white;
+            padding: 14px;
+            margin-top: 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .botao:hover {
+            background-color: #194438;
+        }
+
+        .botao:focus-visible {
+            outline: 3px solid #245c4f;
+            outline-offset: 4px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 22px;
+            }
+
+            main {
+                margin: 15px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Casa de Acolhida São Vicente de Paulo</h1>
+    <p>Sistema de Gestão de Residentes</p>
+</header>
+
+<main>
+
+    <section class="apresentacao">
+        <h2>Bem-vindo ao sistema</h2>
+        <p>Selecione a funcionalidade que deseja acessar.</p>
+    </section>
+
+    <nav class="menu" aria-label="Menu principal">
+
+        <section class="cartao">
+            <div class="icone" aria-hidden="true">👥</div>
+
+            <h2>Residentes</h2>
+
+            <p>
+                Realize o cadastro e a consulta dos
+                residentes da instituição.
+            </p>
+
+            <a class="botao" th:href="@{/residentes}">
+                Acessar residentes
+            </a>
+        </section>
+
+        <section class="cartao">
+            <div class="icone" aria-hidden="true">💊</div>
+
+            <h2>Medicamentos</h2>
+
+            <p>
+                Cadastre e consulte os medicamentos
+                associados aos residentes.
+            </p>
+
+            <a class="botao" th:href="@{/medicamentos}">
+                Acessar medicamentos
+            </a>
+        </section>
+
+        <section class="cartao">
+            <div class="icone" aria-hidden="true">🤝</div>
+
+            <h2>Cuidados</h2>
+
+            <p>
+                Registre e consulte os cuidados
+                realizados diariamente.
+            </p>
+
+            <a class="botao" th:href="@{/cuidados}">
+                Acessar cuidados
+            </a>
+        </section>
+
+    </nav>
+
+</main>
+
+<footer>
+    Casa de Acolhida São Vicente de Paulo |
+    Sistema de apoio à gestão institucional
+</footer>
+
+</body>
+</html>
