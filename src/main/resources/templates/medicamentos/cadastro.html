@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de medicamentos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f3;
+            color: #333;
+        }
+
+        header {
+            background-color: #245c4f;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        main {
+            max-width: 600px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000015;
+        }
+
+        h2 {
+            color: #245c4f;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            background-color: #245c4f;
+            color: white;
+            border: none;
+            padding: 14px;
+            margin-top: 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #194438;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #245c4f;
+        }
+
+        .erro {
+            color: #b91c1c;
+            font-size: 14px;
+        }
+
+        .aviso {
+            background-color: #f0f4f3;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 650px) {
+            main {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Casa de Acolhida</h1>
+    <p>São Vicente de Paulo</p>
+</header>
+
+<main>
+
+    <h2>Cadastro de medicamentos</h2>
+
+    <p class="aviso">
+        Registre somente informações conforme a prescrição
+        do profissional de saúde responsável.
+        Os campos com * são obrigatórios.
+    </p>
+
+    <form th:action="@{/medicamentos/salvar}"
+          th:object="${medicamento}"
+          method="post">
+
+        <label for="residente">Residente *</label>
+
+        <select id="residente"
+                th:field="*{residente}"
+                required>
+
+            <option value="">Selecione um residente</option>
+
+            <option th:each="residente : ${residentes}"
+                    th:value="${residente.id}"
+                    th:text="${residente.nome}">
+            </option>
+
+        </select>
+
+        <p class="erro"
+           th:if="${#fields.hasErrors('residente')}"
+           th:errors="*{residente}"></p>
+
+        <label for="nome">Nome do medicamento *</label>
+
+        <input type="text"
+               id="nome"
+               th:field="*{nome}"
+               maxlength="120"
+               required>
+
+        <p class="erro"
+           th:if="${#fields.hasErrors('nome')}"
+           th:errors="*{nome}"></p>
+
+        <label for="dosagem">Dosagem prescrita *</label>
+
+        <input type="text"
+               id="dosagem"
+               th:field="*{dosagem}"
+               maxlength="100"
+               required>
+
+        <p class="erro"
+           th:if="${#fields.hasErrors('dosagem')}"
+           th:errors="*{dosagem}"></p>
+
+        <label for="horario">Horário de administração *</label>
+
+        <input type="text"
+               id="horario"
+               th:field="*{horario}"
+               maxlength="100"
+               required>
+
+        <p class="erro"
+           th:if="${#fields.hasErrors('horario')}"
+           th:errors="*{horario}"></p>
+
+        <label for="observacoes">Observações</label>
+
+        <textarea id="observacoes"
+                  th:field="*{observacoes}"
+                  maxlength="500"></textarea>
+
+        <p class="erro"
+           th:if="${#fields.hasErrors('observacoes')}"
+           th:errors="*{observacoes}"></p>
+
+        <button type="submit">
+            Cadastrar medicamento
+        </button>
+
+    </form>
+
+    <a th:href="@{/medicamentos}">
+        Voltar para lista de medicamentos
+    </a>
+
+</main>
+
+</body>
+</html>
