@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Residentes</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f3;
+            margin: 0;
+            color: #263238;
+        }
+
+        header {
+            background-color: #245c4f;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px #00000015;
+        }
+
+        .botao {
+            display: inline-block;
+            background-color: #245c4f;
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .botao:hover {
+            background-color: #194438;
+        }
+
+        .tabela {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #245c4f;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f0f4f3;
+        }
+
+        .mensagem {
+            padding: 20px;
+            background-color: #f0f4f3;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        @media (max-width: 640px) {
+            main {
+                margin: 20px 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Casa de Acolhida</h1>
+    <p>São Vicente de Paulo</p>
+</header>
+
+<main>
+
+    <h2>Residentes cadastrados</h2>
+
+    <p>Consulte os residentes registrados no sistema.</p>
+
+    <a class="botao" th:href="@{/residentes/cadastro}">
+        + Novo residente
+    </a>
+
+    <p class="mensagem"
+       th:if="${#lists.isEmpty(residentes)}">
+        Nenhum residente cadastrado.
+    </p>
+
+    <div class="tabela"
+         th:unless="${#lists.isEmpty(residentes)}">
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Código</th>
+                    <th scope="col">Nome completo</th>
+                    <th scope="col">Nascimento</th>
+                    <th scope="col">Data de entrada</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="residente : ${residentes}">
+                    <td th:text="${residente.id}"></td>
+                    <td th:text="${residente.nome}"></td>
+                    <td th:text="${residente.dataNascimento != null ? #temporals.format(residente.dataNascimento, 'dd/MM/yyyy') : 'Não informada'}"></td>
+                    <td th:text="${residente.dataEntrada != null ? #temporals.format(residente.dataEntrada, 'dd/MM/yyyy') : 'Não informada'}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</main>
+
+</body>
+</html>
