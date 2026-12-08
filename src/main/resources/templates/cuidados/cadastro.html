@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro de Cuidados - Casa de Acolhida</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f3;
+            color: #333;
+        }
+
+        header {
+            background-color: #245c4f;
+            color: white;
+            padding: 24px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        header p {
+            margin: 0;
+        }
+
+        main {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #245c4f;
+            margin-top: 0;
+        }
+
+        .descricao {
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 16px;
+            background-color: white;
+            color: #333;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #245c4f;
+            outline-offset: 2px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .linha {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .erro {
+            color: #b3261e;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #245c4f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #194438;
+        }
+
+        .voltar {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #245c4f;
+            font-weight: bold;
+            padding: 12px;
+        }
+
+        @media (max-width: 640px) {
+            main {
+                margin: 16px;
+                padding: 20px;
+            }
+
+            .linha {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Casa de Acolhida</h1>
+        <p>Sistema de Gestão de Residentes</p>
+    </header>
+
+    <main>
+
+        <h2>Registro de cuidados</h2>
+
+        <p class="descricao">
+            Registre os cuidados realizados com o residente.
+            Os campos com * são obrigatórios.
+        </p>
+
+        <form th:action="@{/cuidados/salvar}"
+              th:object="${registroCuidado}"
+              method="post">
+
+            <div class="campo">
+
+                <label for="residente">Residente *</label>
+
+                <select id="residente"
+                        th:field="*{residente}"
+                        required>
+
+                    <option value="">
+                        Selecione um residente
+                    </option>
+
+                    <option th:each="residente : ${residentes}"
+                            th:value="${residente.id}"
+                            th:text="${residente.nome}">
+                    </option>
+
+                </select>
+
+                <div class="erro"
+                     role="alert"
+                     th:if="${#fields.hasErrors('residente')}"
+                     th:errors="*{residente}">
+                </div>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="tipoCuidado">Tipo de cuidado *</label>
+
+                <select id="tipoCuidado"
+                        th:field="*{tipoCuidado}"
+                        required>
+
+                    <option value="">Selecione o tipo de cuidado</option>
+                    <option value="Banho">Banho</option>
+                    <option value="Alimentação">Alimentação</option>
+                    <option value="Higiene pessoal">Higiene pessoal</option>
+                    <option value="Troca de roupa de cama">Troca de roupa de cama</option>
+                    <option value="Limpeza do quarto">Limpeza do quarto</option>
+                    <option value="Acompanhamento de saúde">Acompanhamento de saúde</option>
+                    <option value="Outros">Outros</option>
+
+                </select>
+
+                <div class="erro"
+                     role="alert"
+                     th:if="${#fields.hasErrors('tipoCuidado')}"
+                     th:errors="*{tipoCuidado}">
+                </div>
+
+            </div>
+
+            <div class="linha">
+
+                <div class="campo">
+
+                    <label for="data">Data *</label>
+
+                    <input type="date"
+                           id="data"
+                           th:field="*{data}"
+                           required>
+
+                    <div class="erro"
+                         role="alert"
+                         th:if="${#fields.hasErrors('data')}"
+                         th:errors="*{data}">
+                    </div>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="horario">Horário *</label>
+
+                    <input type="time"
+                           id="horario"
+                           th:field="*{horario}"
+                           required>
+
+                    <div class="erro"
+                         role="alert"
+                         th:if="${#fields.hasErrors('horario')}"
+                         th:errors="*{horario}">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="observacoes">Observações</label>
+
+                <textarea id="observacoes"
+                          th:field="*{observacoes}"
+                          maxlength="500"
+                          placeholder="Informações complementares sobre o cuidado realizado...">
+                </textarea>
+
+                <div class="erro"
+                     role="alert"
+                     th:if="${#fields.hasErrors('observacoes')}"
+                     th:errors="*{observacoes}">
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Registrar cuidado
+            </button>
+
+        </form>
+
+        <a class="voltar" th:href="@{/cuidados}">
+            Voltar para a lista de cuidados
+        </a>
+
+    </main>
+
+</body>
+
+</html>

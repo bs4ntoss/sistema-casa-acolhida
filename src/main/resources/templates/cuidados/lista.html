@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Consulta de Cuidados - Casa de Acolhida</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f3;
+            color: #333;
+        }
+
+        header {
+            background-color: #245c4f;
+            color: white;
+            padding: 24px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        header p {
+            margin: 0;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #245c4f;
+            margin-top: 0;
+        }
+
+        .descricao {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .botao {
+            display: inline-block;
+            background-color: #245c4f;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .botao:hover {
+            background-color: #194438;
+        }
+
+        .botao:focus {
+            outline: 2px solid #245c4f;
+            outline-offset: 3px;
+        }
+
+        .secundario {
+            background-color: #e5eeeb;
+            color: #245c4f;
+        }
+
+        .secundario:hover {
+            background-color: #d0e2dc;
+        }
+
+        .tabela-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th {
+            background-color: #245c4f;
+            color: white;
+            text-align: left;
+            padding: 14px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            overflow-wrap: anywhere;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f5f8f7;
+        }
+
+        tbody tr:hover {
+            background-color: #e8f1ee;
+        }
+
+        .mensagem-vazia {
+            padding: 24px;
+            text-align: center;
+            background-color: #f0f4f3;
+            border-radius: 6px;
+            color: #555;
+        }
+
+        @media (max-width: 640px) {
+            main {
+                margin: 16px;
+                padding: 20px;
+            }
+
+            .acoes {
+                flex-direction: column;
+            }
+
+            .botao {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Casa de Acolhida</h1>
+        <p>Sistema de Gestão de Residentes</p>
+    </header>
+
+    <main>
+
+        <h2>Consulta de cuidados</h2>
+
+        <p class="descricao">
+            Consulte os registros de cuidados realizados
+            com os residentes da instituição.
+        </p>
+
+        <div class="acoes">
+
+            <a class="botao"
+               th:href="@{/cuidados/cadastro}">
+                + Novo registro de cuidado
+            </a>
+
+            <a class="botao secundario"
+               th:href="@{/residentes}">
+                Voltar para residentes
+            </a>
+
+        </div>
+
+        <div class="mensagem-vazia"
+             th:if="${#lists.isEmpty(cuidados)}">
+
+            Nenhum registro de cuidado cadastrado.
+
+        </div>
+
+        <div class="tabela-container"
+             th:unless="${#lists.isEmpty(cuidados)}"
+             tabindex="0"
+             role="region"
+             aria-label="Tabela de registros de cuidados">
+
+            <table aria-label="Cuidados realizados">
+
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Residente</th>
+                        <th scope="col">Tipo de cuidado</th>
+                        <th scope="col">Data</th>
+                        <th scope="col">Horário</th>
+                        <th scope="col">Observações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="cuidado : ${cuidados}">
+
+                        <td th:text="${cuidado.id}"></td>
+
+                        <td th:text="${cuidado.residente.nome}"></td>
+
+                        <td th:text="${cuidado.tipoCuidado}"></td>
+
+                        <td th:text="${#temporals.format(cuidado.data, 'dd/MM/yyyy')}"></td>
+
+                        <td th:text="${#temporals.format(cuidado.horario, 'HH:mm')}"></td>
+
+                        <td th:text="${#strings.isEmpty(cuidado.observacoes)
+                            ? 'Sem observações'
+                            : cuidado.observacoes}">
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
